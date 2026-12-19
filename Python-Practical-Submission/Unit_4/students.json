@@ -1,0 +1,73 @@
+{
+    "summary": {
+        "AI&ML": {
+            "mean": 83.25,
+            "min": 72.0,
+            "max": 92.0,
+            "count": 4
+        },
+        "CSE": {
+            "mean": 72.0,
+            "min": 45.0,
+            "max": 95.0,
+            "count": 3
+        },
+        "ECE": {
+            "mean": 50.67,
+            "min": 34.0,
+            "max": 61.0,
+            "count": 3
+        }
+    },
+    "filtered_records": [
+        {
+            "ID": "S101",
+            "Name": "Aarav",
+            "Branch": "AI&ML",
+            "Score": 88.0,
+            "Status": "Pass"
+        },
+        {
+            "ID": "S102",
+            "Name": "Diya",
+            "Branch": "CSE",
+            "Score": 76.0,
+            "Status": "Pass"
+        },
+        {
+            "ID": "S103",
+            "Name": "Kabir",
+            "Branch": "AI&ML",
+            "Score": 92.0,
+            "Status": "Pass"
+        },
+        {
+            "ID": "S104",
+            "Name": "Meera",
+            "Branch": "ECE",
+            "Score": 61.0,
+            "Status": "Pass"
+        },
+        {
+            "ID": "S107",
+            "Name": "Vivaan",
+            "Branch": "AI&ML",
+            "Score": 81.0,
+            "Status": "Pass"
+        },
+        {
+            "ID": "S108",
+            "Name": "Anaya",
+            "Branch": "CSE",
+            "Score": 95.0,
+            "Status": "Pass"
+        },
+        {
+            "ID": "S110",
+            "Name": "Sara",
+            "Branch": "AI&ML",
+            "Score": 72.0,
+            "Status": "Pass"
+        }
+    ]
+}

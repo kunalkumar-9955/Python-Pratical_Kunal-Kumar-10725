@@ -3,8 +3,10 @@
 
 import pandas as pd
 import numpy as np
+from pathlib import Path
 
 def main():
+    output_dir = Path(__file__).resolve().parent
     data = [
         ["O101","2026-01-01","North","Electronics","Mouse",2,500],
         ["O102","2026-01-02","South","Stationery","Notebook",10,50],
@@ -39,7 +41,7 @@ def main():
     print("\nRegion summary:\n", df.groupby("Region")["Total_Sales"].agg(["sum","mean","count"]))
     print("\nCategory summary:\n", df.groupby("Category")["Total_Sales"].agg(["sum","mean","count"]))
     print("\nDescribe:\n", df.describe(include="all"))
-    df.to_csv("cleaned_sales.csv", index=False)
+    df.to_csv(output_dir / "cleaned_sales.csv", index=False)
     print("\nSaved cleaned_sales.csv")
 
 if __name__ == "__main__":

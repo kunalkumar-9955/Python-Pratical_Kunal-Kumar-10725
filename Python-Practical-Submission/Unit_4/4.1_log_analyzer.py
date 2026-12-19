@@ -4,8 +4,10 @@
 from datetime import datetime, timedelta
 from collections import Counter
 import re
+from pathlib import Path
 
 def main():
+    output_dir = Path(__file__).resolve().parent
     levels = ["INFO","WARNING","ERROR"]
     messages = [
         "User login successful", "Database connection established",
@@ -13,12 +15,12 @@ def main():
         "Failed to connect to payment service", "Cache refreshed successfully"
     ]
     start = datetime.now() - timedelta(minutes=20)
-    with open("server.log","w",encoding="utf-8") as f:
+    with open(output_dir / "server.log","w",encoding="utf-8") as f:
         for i in range(24):
             timestamp = (start + timedelta(minutes=i)).strftime("%Y-%m-%d %H:%M:%S")
             level = levels[i % 3]
             f.write(f"{timestamp} {level} {messages[i % len(messages)]}\n")
-    with open("server.log","r",encoding="utf-8") as f:
+    with open(output_dir / "server.log","r",encoding="utf-8") as f:
         lines = f.readlines()
     counts = Counter()
     all_words = []
@@ -35,8 +37,8 @@ def main():
         f"INFO: {counts['INFO']} | WARNING: {counts['WARNING']} | ERROR: {counts['ERROR']}",
         f"Top 5 words: {common}",
     ]
-    with open("report.txt","w",encoding="utf-8") as f: f.write("\n".join(report))
-    with open("audit.txt","a",encoding="utf-8") as f:
+    with open(output_dir / "report.txt","w",encoding="utf-8") as f: f.write("\n".join(report))
+    with open(output_dir / "audit.txt","a",encoding="utf-8") as f:
         f.write(f"Analysis executed at {datetime.now().isoformat(timespec='seconds')}\n")
     print("\n".join(report))
     print("Generated server.log, report.txt and audit.txt")

@@ -1,0 +1,6 @@
+SERVER LOG ANALYSIS REPORT
+Total lines: 24
+Total words: 116
+Total characters: 1340
+INFO: 8 | WARNING: 8 | ERROR: 8
+Top 5 words: [('info', 8), ('warning', 8), ('error', 8), ('successfully', 8), ('to', 8)]

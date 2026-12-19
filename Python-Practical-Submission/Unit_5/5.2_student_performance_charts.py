@@ -3,8 +3,10 @@
 
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 def main():
+    output_dir = Path(__file__).resolve().parent
     names = [f"Student_{i:02d}" for i in range(1,21)]
     data = {
         "Name": names,
@@ -30,20 +32,20 @@ def main():
     plt.bar_label(bars, fmt="%.1f")
     plt.title("Average Marks by Subject"); plt.ylabel("Average marks")
     plt.grid(axis="y", alpha=.3); plt.legend(); plt.tight_layout()
-    plt.savefig("subject_averages.png", dpi=300); plt.close()
+    plt.savefig(output_dir / "subject_averages.png", dpi=300); plt.close()
 
-    counts = df["Grade"].value_counts().sort_index()
+    counts = df["Grade"].value_counts().reindex(["F","D","C","B","A"], fill_value=0)
     plt.figure(figsize=(7,6))
     plt.pie(counts.values, labels=counts.index, autopct="%1.1f%%",
             explode=[0,0,0,0,0.12], startangle=90)
     plt.title("Grade Distribution"); plt.legend(counts.index, title="Grades")
-    plt.tight_layout(); plt.savefig("grade_distribution.png", dpi=300); plt.close()
+    plt.tight_layout(); plt.savefig(output_dir / "grade_distribution.png", dpi=300); plt.close()
 
     plt.figure(figsize=(8,5))
     plt.hist(df["Percentage"], bins=7, edgecolor="black", label="Students")
     plt.title("Distribution of Overall Percentages"); plt.xlabel("Percentage")
     plt.ylabel("Number of students"); plt.grid(axis="y", alpha=.3)
-    plt.legend(); plt.tight_layout(); plt.savefig("percentage_histogram.png", dpi=300); plt.close()
+    plt.legend(); plt.tight_layout(); plt.savefig(output_dir / "percentage_histogram.png", dpi=300); plt.close()
     print("\nSaved three high-resolution PNG charts.")
 
 if __name__ == "__main__":
